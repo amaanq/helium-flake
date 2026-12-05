@@ -1,26 +1,26 @@
 {
   "aarch64-linux": {
-    "version": "0.22.6.1",
-    "url": "https://github.com/imputnet/helium-linux/releases/download/0.22.6.1/helium-0.22.6.1-arm64_linux.tar.xz",
-    "hash": "sha256-oEaehwNGhTeTXGxs/RZ8FBNHrytXp8xbxt3G+9oWzgk=",
-    "etag": "\"0x8DF5118FAEA15E7\""
+    "version": "0.22.7.1",
+    "url": "https://github.com/imputnet/helium-linux/releases/download/0.22.7.1/helium-0.22.7.1-arm64_linux.tar.xz",
+    "hash": "sha256-BYxize9KlsRrbX3sJZTOg015yk+Wagxh2Ltyc20msMs=",
+    "etag": "\"0x8DF5249776DE3DC\""
   },
   "x86_64-linux": {
-    "version": "0.22.6.1",
-    "url": "https://github.com/imputnet/helium-linux/releases/download/0.22.6.1/helium-0.22.6.1-x86_64_linux.tar.xz",
-    "hash": "sha256-WkguPIMjiaQCO3Z9mNZxF3mqVpX7OWAUiGSocgXMM7Y=",
-    "etag": "\"0x8DF5118F9E28526\""
+    "version": "0.22.7.1",
+    "url": "https://github.com/imputnet/helium-linux/releases/download/0.22.7.1/helium-0.22.7.1-x86_64_linux.tar.xz",
+    "hash": "sha256-eTzO/hwYkCMK3Njaf3styZPrs61gzRdZIc3Fd4IH3M0=",
+    "etag": "\"0x8DF5249781D610B\""
   },
   "x86_64-darwin": {
-    "version": "0.22.6.1",
-    "url": "https://github.com/imputnet/helium-macos/releases/download/0.22.6.1/helium_0.22.6.1_x86_64-macos.dmg",
-    "hash": "sha256-2mnaN0YEblpTISDPTrwhVu9sDG8b7YRP1z6sYvz9STM=",
-    "etag": "\"0x8DF50C5A47F1EEA\""
+    "version": "0.22.7.1",
+    "url": "https://github.com/imputnet/helium-macos/releases/download/0.22.7.1/helium_0.22.7.1_x86_64-macos.dmg",
+    "hash": "sha256-lQNHZ0g0GzNv6WvongLLyePvwYyz9U0sR7G90sPBYZQ=",
+    "etag": "\"0x8DF52957518EBEE\""
   },
   "aarch64-darwin": {
-    "version": "0.22.6.1",
-    "url": "https://github.com/imputnet/helium-macos/releases/download/0.22.6.1/helium_0.22.6.1_arm64-macos.dmg",
-    "hash": "sha256-bM+6jmKf4UV3SMhATeZKkg5bCU1fg+LxnFjI/fJryNA=",
-    "etag": "\"0x8DF50C5A4A36DEB\""
+    "version": "0.22.7.1",
+    "url": "https://github.com/imputnet/helium-macos/releases/download/0.22.7.1/helium_0.22.7.1_arm64-macos.dmg",
+    "hash": "sha256-pDy7HP1OiicCqQ/O826jcVn47X5FCg+Hcjuu5wHZ+YM=",
+    "etag": "\"0x8DF5295751912CD\""
   }
 }
