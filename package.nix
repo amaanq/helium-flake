@@ -4,6 +4,7 @@
   fetchurl,
   makeWrapper,
   makeBinaryWrapper,
+  _7zz,
   autoPatchelfHook,
   qt6,
   glib,
@@ -59,7 +60,10 @@ stdenv.mkDerivation {
 
   nativeBuildInputs =
     if isDarwin then
-      [ makeBinaryWrapper ]
+      [
+        makeBinaryWrapper
+        _7zz
+      ]
     else if isLinux then
       [
         makeWrapper
@@ -113,15 +117,6 @@ stdenv.mkDerivation {
     "libQt5Widgets.so.5"
   ];
 
-  unpackCmd = optionalString isDarwin /* sh */ ''
-    mnt=$(TMPDIR=/tmp mktemp -d -t nix-XXXXXXXXXX)
-    trap "/usr/bin/hdiutil detach $mnt -force; rm -rf $mnt" EXIT
-    /usr/bin/hdiutil attach -nobrowse -readonly -mountpoint $mnt $curSrc
-    cp --archive $mnt/Helium.app $PWD/
-  '';
-
-  sourceRoot = optionalString isDarwin ".";
-
   installPhase = ''
     runHook preInstall
 
@@ -170,10 +165,6 @@ stdenv.mkDerivation {
     )
 
     makeWrapper $out/opt/helium/helium-wrapper $out/bin/helium "''${gappsWrapperArgs[@]}"
-  '';
-
-  postFixup = optionalString isDarwin /* sh */ ''
-    /usr/bin/codesign --verify --deep --strict "$out/Applications/Helium.app"
   '';
 
   meta = {

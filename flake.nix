@@ -12,6 +12,7 @@
         genAttrs
         recursiveUpdate
         ;
+      inherit (lib.derivations) optionalDrvAttr;
       inherit (lib.lists) foldl';
       inherit (lib.meta) getExe;
       inherit (lib.strings) getName;
@@ -34,11 +35,23 @@
         );
     in
     {
-      checks = forSupportedSystems (pkgs: {
-        print-version = pkgs.runCommand "print-version" { } ''
-          ${getExe self.packages.${pkgs.stdenv.hostPlatform.system}.helium} --version | tee $out
-        '';
-      });
+      checks = forSupportedSystems (
+        pkgs:
+        let
+          inherit (pkgs.stdenv.hostPlatform) system isDarwin;
+          helium = self.packages.${system}.helium;
+        in
+        {
+          print-version = pkgs.runCommand "print-version" { } /* sh */ ''
+            ${getExe helium} --version | tee $out
+          '';
+
+          ${optionalDrvAttr isDarwin "codesign"} = pkgs.runCommand "helium-codesign" { } /* sh */ ''
+            /usr/bin/codesign --verify --deep --strict "${helium}/Applications/Helium.app"
+            touch "$out"
+          '';
+        }
+      );
 
       packages = foldl' recursiveUpdate { } [
         (forSupportedSystems (pkgs: {
