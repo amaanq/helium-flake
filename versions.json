@@ -1,15 +1,15 @@
 {
   "aarch64-linux": {
-    "version": "0.23.3.1",
-    "url": "https://github.com/imputnet/helium-linux/releases/download/0.23.3.1/helium-0.23.3.1-arm64_linux.tar.xz",
-    "hash": "sha256-RniNXmd+/SpBebWGNb3v73o1zW0R9Jd2imXhtDX6+Gk=",
-    "etag": "\"0x8DF5B83AC4A041C\""
+    "version": "0.23.4.1",
+    "url": "https://github.com/imputnet/helium-linux/releases/download/0.23.4.1/helium-0.23.4.1-arm64_linux.tar.xz",
+    "hash": "sha256-OnyFcFCY4c+exTlobpVKfqtKsaY5QC0fG9nlJBC7QQ8=",
+    "etag": "\"0x8DF5CEADEF01193\""
   },
   "x86_64-linux": {
-    "version": "0.23.3.1",
-    "url": "https://github.com/imputnet/helium-linux/releases/download/0.23.3.1/helium-0.23.3.1-x86_64_linux.tar.xz",
-    "hash": "sha256-5mQ6FRkuT1RaXUVuHw4eP/dw+DWGSoMYbkTNUmvtQmM=",
-    "etag": "\"0x8DF5B83AD090B98\""
+    "version": "0.23.4.1",
+    "url": "https://github.com/imputnet/helium-linux/releases/download/0.23.4.1/helium-0.23.4.1-x86_64_linux.tar.xz",
+    "hash": "sha256-Bez6BMWjKXBGFWr8y3LDli0hCPpG2VZjmeA6dj0/0/o=",
+    "etag": "\"0x8DF5CEADFA154DC\""
   },
   "x86_64-darwin": {
     "version": "0.23.3.1",
