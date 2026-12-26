@@ -39,8 +39,6 @@
   wrapGAppsHook3,
   makeShellWrapper,
   commandLineArgs ? "",
-  widevine-cdm,
-  withWidevine ? false,
   perSystem ?
     if lib.trivial.pathExists ./versions.json then lib.trivial.importJSON ./versions.json else { },
 }:
@@ -142,10 +140,6 @@ stdenv.mkDerivation {
       cp $out/opt/helium/product_logo_256.png $out/share/pixmaps/helium.png
     ''}
 
-    ${optionalString (withWidevine && isLinux) ''
-      ln -s ${widevine-cdm}/share/google/chrome/WidevineCdm $out/opt/helium/WidevineCdm
-    ''}
-
     runHook postInstall
   '';
 
@@ -158,6 +152,10 @@ stdenv.mkDerivation {
           pipewire
           libpulseaudio
           gtk3
+          glib
+          nspr
+          nss
+          stdenv.cc.cc.lib
         ]
       }"
       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
