@@ -15,24 +15,14 @@
       inherit (lib.derivations) optionalDrvAttr;
       inherit (lib.lists) foldl';
       inherit (lib.meta) getExe;
-      inherit (lib.strings) getName;
       inherit (lib.systems) flakeExposed;
-      inherit (lib.trivial) importJSON pathExists;
+      inherit (lib.trivial) importJSON pathExists warn;
 
       perSystem = if pathExists ./versions.json then importJSON ./versions.json else { };
 
       forAllSystems = f: genAttrs flakeExposed (system: f (import nixpkgs { inherit system; }));
       forSupportedSystems =
-        f:
-        genAttrs (attrNames perSystem) (
-          system:
-          f (
-            import nixpkgs {
-              inherit system;
-              config.allowUnfreePredicate = pkg: getName pkg == "widevine-cdm";
-            }
-          )
-        );
+        f: genAttrs (attrNames perSystem) (system: f (import nixpkgs { inherit system; }));
     in
     {
       checks = forSupportedSystems (
@@ -62,10 +52,10 @@
       packages = foldl' recursiveUpdate { } [
         (forSupportedSystems (pkgs: {
           helium = pkgs.callPackage ./package.nix { inherit perSystem; };
-          helium-widevine = pkgs.callPackage ./package.nix {
-            inherit perSystem;
-            withWidevine = true;
-          };
+          helium-widevine =
+            warn
+              "helium-flake: `helium-widevine` is deprecated; use `helium` (or `default`) instead, as Helium now natively supports Widevine."
+              self.packages.${pkgs.stdenv.hostPlatform.system}.helium;
           default = self.packages.${pkgs.stdenv.hostPlatform.system}.helium;
         }))
 
