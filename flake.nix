@@ -46,10 +46,16 @@
             ${getExe helium} --version | tee $out
           '';
 
-          ${optionalDrvAttr isDarwin "codesign"} = pkgs.runCommand "helium-codesign" { } /* sh */ ''
-            /usr/bin/codesign --verify --deep --strict "${helium}/Applications/Helium.app"
-            touch "$out"
-          '';
+          ${optionalDrvAttr isDarwin "codesign"} =
+            pkgs.runCommand "helium-codesign"
+              {
+                # Opt out of sandbox as we reach out to /usr/bin/codesign.
+                __noChroot = true;
+              }
+              /* sh */ ''
+                /usr/bin/codesign --verify --deep --strict "${helium}/Applications/Helium.app"
+                touch "$out"
+              '';
         }
       );
 
